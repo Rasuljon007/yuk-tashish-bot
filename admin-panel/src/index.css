@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+::selection {
+  background-color: #E8871E;
+  color: white;
+}
+
+/* Signature element: a thin "route line" — dashed horizontal line with a
+   small truck-dot marker, used as a section divider throughout the
+   dashboard to visually echo the product's subject (routes/logistics). */
+.route-divider {
+  position: relative;
+  height: 1px;
+  background-image: repeating-linear-gradient(to right, #D8D5CE 0, #D8D5CE 6px, transparent 6px, transparent 12px);
+}
+.route-divider::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #E8871E;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #2A3652;
+  border-radius: 9999px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out;
+}
